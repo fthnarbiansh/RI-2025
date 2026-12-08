@@ -212,13 +212,70 @@ async function loadPublicContent() {
     `;
   }
 
-  // STRUKTUR KELAS
-  const structures = items.filter(x => x.section === 'structure');
+  
+// STRUKTUR KELAS
+// STRUKTUR KELAS
+const structures = items.filter(x => x.section === 'structure');
 
-  if (structures.length) {
-    document.getElementById('structureList').innerHTML =
-      structures.map(x => card(x, 'person')).join('');
-  }
+const hasStructuredData = structures.some(x =>
+  ['core', 'course'].includes(x.data?.group)
+);
+
+if (hasStructuredData) {
+  const core = structures
+    .filter(x => x.data?.group === 'core')
+    .sort((a, b) => (a.data?.order || 0) - (b.data?.order || 0));
+
+  const courses = structures
+    .filter(x => x.data?.group === 'course')
+    .sort((a, b) => (a.data?.order || 0) - (b.data?.order || 0));
+
+  const leader = core.filter(x =>
+    x.data?.role?.toLowerCase() === 'ketua kelas'
+  );
+
+  const support = core.filter(x =>
+    x.data?.role?.toLowerCase() !== 'ketua kelas'
+  );
+
+  const structureList = document.getElementById('structureList');
+
+  structureList.innerHTML = `
+    <div class="structure-main">
+
+      ${leader.map(x => `
+        <div class="structure-card main-leader">
+          <span class="structure-role">${esc(x.data.role)}</span>
+          <h3>${esc(x.title)}</h3>
+        </div>
+      `).join('')}
+
+      <div class="structure-support">
+        ${support.map(x => `
+          <div class="structure-card">
+            <span class="structure-role">${esc(x.data.role || 'PENGURUS')}</span>
+            <h3>${esc(x.title)}</h3>
+          </div>
+        `).join('')}
+      </div>
+
+    </div>
+
+    <div class="pj-heading">
+      <h3>Penanggung Jawab Mata Kuliah</h3>
+    </div>
+
+    <div class="pj-grid">
+      ${courses.map(x => `
+        <div class="pj-card">
+          <span>${esc(x.data?.course || x.body || '')}</span>
+          <h3>${esc(x.title)}</h3>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
 
   // INFORMASI PERKULIAHAN
   allAnnouncements = items.filter(x => x.section === 'announcement');
