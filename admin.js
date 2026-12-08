@@ -11,8 +11,22 @@ function resetForm() {
   $('contentForm').reset(); $('contentId').value=''; $('published').checked=true;
   $('data').value='{}'; $('formHeading').textContent='Tambah konten'; message('formMessage','');
 }
+$('structureGroup').value='core';
+$('structureRole').value='';
+$('structureCourse').value='';
+$('structureOrder').value=1;
+toggleStructureFields();
 function showDashboard(show) { $('loginPanel').hidden=show; $('dashboardPanel').hidden=!show; }
 async function verifyAdmin(user) {
+
+function toggleStructureFields() {
+  const isStructure = $('section').value === 'structure';
+  $('structureFields').hidden = !isStructure;
+  $('data').parentElement.hidden = isStructure;
+}
+
+$('section').addEventListener('change', toggleStructureFields);
+
   const {data,error} = await db.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
   if (error || !data) return false;
   return true;
@@ -46,7 +60,35 @@ $('contentForm').addEventListener('submit', async e => {
   let parsed;
   try { parsed=JSON.parse($('data').value || '{}'); }
   catch { return message('formMessage','Data tambahan harus berupa JSON yang valid.',true); }
-  const record = {section:$('section').value,title:$('title').value.trim(),body:$('body').value.trim(),data:parsed,published:$('published').checked,updated_at:new Date().toISOString()};
+  
+const selectedSection = $('section').value;
+
+if (selectedSection === 'structure') {
+  const group = $('structureGroup').value;
+  const role = $('structureRole').value.trim();
+  const course = $('structureCourse').value.trim();
+  const order = Number($('structureOrder').value);
+
+  if (group === 'core' && !role) {
+    return message('formMessage', 'Jabatan wajib diisi.', true);
+  }
+
+  if (group === 'course' && !course) {
+    return message('formMessage', 'Mata kuliah wajib diisi.', true);
+  }
+
+  parsed = { group, role, course, order };
+}
+
+const record = {
+  section: selectedSection,
+  title: $('title').value.trim(),
+  body: $('body').value.trim(),
+  data: parsed,
+  published: $('published').checked,
+  updated_at: new Date().toISOString()
+};
+
   const id=$('contentId').value;
   const result = id ? await db.from('site_content').update(record).eq('id',id) : await db.from('site_content').insert(record);
   if (result.error) return message('formMessage',result.error.message,true);
@@ -69,8 +111,18 @@ async function loadRows() {
     const del=document.querySelector(`[data-delete="${x.id}"]`);
     edit.addEventListener('click',()=>{
       $('contentId').value=x.id; $('section').value=x.section; $('title').value=x.title;
-      $('body').value=x.body || ''; $('data').value=JSON.stringify(x.data || {},null,2);
-      $('published').checked=x.published; $('formHeading').textContent='Edit konten';
+     
+$('body').value=x.body || '';
+$('data').value=JSON.stringify(x.data || {},null,2);
+
+$('structureGroup').value=x.data?.group || 'core';
+$('structureRole').value=x.data?.role || '';
+$('structureCourse').value=x.data?.course || '';
+$('structureOrder').value=x.data?.order || 1;
+
+$('published').checked=x.published;
+toggleStructureFields();
+ $('formHeading').textContent='Edit konten';
       window.scrollTo({top:0,behavior:'smooth'});
     });
     del.addEventListener('click',async()=>{
