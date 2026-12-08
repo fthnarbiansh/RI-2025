@@ -1,23 +1,30 @@
+
 const cfg = window.RI_CONFIG || {};
 const configured = cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY &&
-  !cfg.SUPABASE_URL.includes("PASTE_") && !cfg.SUPABASE_ANON_KEY.includes("PASTE_");
-const db = configured ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+  !cfg.SUPABASE_URL.includes("PASTE_") &&
+  !cfg.SUPABASE_ANON_KEY.includes("PASTE_");
+
+const db = configured
+  ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY)
+  : null;
+
 const $ = id => document.getElementById(id);
-const sectionNames = {profile:'Profil',structure:'Struktur',announcement:'Informasi',schedule:'Jadwal',member:'Anggota',gallery:'Galeri'};
+
+const sectionNames = {
+  profile: 'Profil',
+  structure: 'Struktur',
+  announcement: 'Informasi',
+  schedule: 'Jadwal',
+  member: 'Anggota',
+  gallery: 'Galeri'
+};
+
 let currentUser = null;
 
-function message(id, text, bad=false) { $(id).textContent = text; $(id).className = bad ? 'message error' : 'message'; }
-function resetForm() {
-  $('contentForm').reset(); $('contentId').value=''; $('published').checked=true;
-  $('data').value='{}'; $('formHeading').textContent='Tambah konten'; message('formMessage','');
+function message(id, text, bad = false) {
+  $(id).textContent = text;
+  $(id).className = bad ? 'message error' : 'message';
 }
-$('structureGroup').value='core';
-$('structureRole').value='';
-$('structureCourse').value='';
-$('structureOrder').value=1;
-toggleStructureFields();
-function showDashboard(show) { $('loginPanel').hidden=show; $('dashboardPanel').hidden=!show; }
-async function verifyAdmin(user) {
 
 function toggleStructureFields() {
   const isStructure = $('section').value === 'structure';
@@ -25,12 +32,42 @@ function toggleStructureFields() {
   $('data').parentElement.hidden = isStructure;
 }
 
-$('section').addEventListener('change', toggleStructureFields);
+function resetForm() {
+  $('contentForm').reset();
+  $('contentId').value = '';
+  $('published').checked = true;
+  $('data').value = '{}';
 
-  const {data,error} = await db.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+  $('structureGroup').value = 'core';
+  $('structureRole').value = '';
+  $('structureCourse').value = '';
+  $('structureOrder').value = 1;
+
+  $('formHeading').textContent = 'Tambah konten';
+  message('formMessage', '');
+  toggleStructureFields();
+}
+
+$('section').addEventListener('change', toggleStructureFields);
+toggleStructureFields();
+
+function showDashboard(show) {
+  $('loginPanel').hidden = show;
+  $('dashboardPanel').hidden = !show;
+}
+
+async function verifyAdmin(user) {
+  const { data, error } = await db
+    .from('admins')
+    .select('user_id')
+    .eq('user_id', user.id)
+    .maybeSingle();
+
   if (error || !data) return false;
+
   return true;
 }
+
 async function checkSession() {
   if (!db) { message('loginMessage','Isi konfigurasi Supabase di config.js terlebih dahulu.',true); return; }
   const {data:{session}} = await db.auth.getSession();
