@@ -214,21 +214,19 @@ async function loadPublicContent() {
 
   
 // STRUKTUR KELAS
-// STRUKTUR KELAS
 const structures = items.filter(x => x.section === 'structure');
 
-const hasStructuredData = structures.some(x =>
-  ['core', 'course'].includes(x.data?.group)
-);
+const core = structures
+  .filter(x => x.data?.group === 'core')
+  .sort((a, b) => (a.data?.order || 0) - (b.data?.order || 0));
+
+const courses = structures
+  .filter(x => x.data?.group === 'course')
+  .sort((a, b) => (a.data?.order || 0) - (b.data?.order || 0));
+
+const hasStructuredData = core.length >= 4 && courses.length >= 8;
 
 if (hasStructuredData) {
-  const core = structures
-    .filter(x => x.data?.group === 'core')
-    .sort((a, b) => (a.data?.order || 0) - (b.data?.order || 0));
-
-  const courses = structures
-    .filter(x => x.data?.group === 'course')
-    .sort((a, b) => (a.data?.order || 0) - (b.data?.order || 0));
 
   const leader = core.filter(x =>
     x.data?.role?.toLowerCase() === 'ketua kelas'
