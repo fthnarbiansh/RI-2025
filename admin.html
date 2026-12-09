@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin RI 2025</title><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js" defer></script>
+</head><body class="admin-body">
+<header class="site-header"><nav class="container navbar"><a class="brand" href="index.html">RI <span>2025.</span> / ADMIN</a><a href="index.html">Lihat website publik ↗</a></nav></header>
+<main class="container admin-main">
+<section id="loginPanel" class="admin-panel narrow"><p class="eyebrow">PRIVATE ACCESS</p><h1>Admin <span>Login</span></h1><p class="muted">Masuk menggunakan akun admin yang telah dibuat melalui Supabase.</p>
+<form id="loginForm"><label>Email admin<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button class="button" type="submit">Masuk</button></form><p id="loginMessage" class="message" role="status"></p></section>
+<section id="dashboardPanel" hidden>
+<div class="admin-top"><div><p class="eyebrow">CONTROL CENTER</p><h1>Dashboard <span>RI 2025</span></h1><p class="muted">Kelola konten yang tampil di website publik.</p></div><button id="logoutButton" class="button button-light">Keluar</button></div>
+<div class="admin-panel">
+<h2 id="formHeading">Tambah konten</h2>
+<form id="contentForm">
+<input type="hidden" id="contentId">
+<label>Bagian website<select id="section" required><option value="profile">Profil kelas</option><option value="structure">Struktur kelas</option><option value="announcement">Informasi / pengumuman</option><option value="schedule">Jadwal kuliah</option><option value="member">Anggota kelas</option><option value="gallery">Galeri</option></select></label>
+<label>Judul / nama<input id="title" required maxlength="120" placeholder="Contoh: Pengumuman UTS / Nama mahasiswa"></label>
+<label>Deskripsi / keterangan<textarea id="body" rows="3" placeholder="Tulis informasi singkat"></textarea></label>
+<div id="memberPhotoField" hidden>
+  <label>Foto Anggota
+    <input
+      type="file"
+      id="memberPhoto"
+      accept="image/jpeg,image/png,image/webp"
+    >
+  </label>
+  <small>Format JPG, PNG, atau WEBP. Maksimal 2 MB.</small>
+  <div id="photoPreview"></div>
+</div>
+<div id="galleryFields" hidden>
+  <h3>Pengaturan Album Galeri</h3>
+
+  <label>Tanggal Kegiatan
+    <input type="date" id="galleryDate">
+  </label>
+
+  <label>Foto Kegiatan
+    <input
+      type="file"
+      id="galleryPhotos"
+      accept="image/jpeg,image/png,image/webp"
+      multiple
+    >
+  </label>
+
+  <small>
+    Bisa memilih beberapa foto sekaligus.
+    Format JPG, PNG, atau WEBP. Maksimal 2 MB per foto.
+  </small>
+
+  <div id="galleryPreview"></div>
+</div>
+
+<div id="structureFields" hidden>
+  <h3>Pengaturan Struktur Kelas</h3>
+
+  <label>Jenis Pengurus
+    <select id="structureGroup">
+      <option value="core">Pengurus Inti</option>
+      <option value="course">PJ Mata Kuliah</option>
+    </select>
+  </label>
+
+  <label>Jabatan
+    <input id="structureRole" type="text"
+      placeholder="Contoh: Ketua Kelas">
+  </label>
+
+  <label>Nama Mata Kuliah
+    <input id="structureCourse" type="text"
+      placeholder="Contoh: Struktur Data">
+  </label>
+
+  <label>Urutan
+    <input id="structureOrder" type="number"
+      value="1" min="1">
+  </label>
+</div>
+
+<label>Data tambahan (JSON)<textarea id="data" rows="5">{}</textarea><small>Contoh jadwal: {"hari":"Senin","waktu":"08.00-10.00","matkul":"Basis Data","dosen":"Nama dosen","ruang":"R.201"}. Contoh anggota: {"peran":"Mahasiswa"}</small></label>
+<label class="check"><input id="published" type="checkbox" checked> Tampilkan di website publik</label>
+<button class="button" type="submit">Simpan konten</button><button class="button button-light" type="button" id="resetButton">Bersihkan form</button>
+<p id="formMessage" class="message" role="status"></p>
+</form></div>
+<div class="admin-panel"><div class="list-heading"><h2>Konten tersimpan</h2><button id="refreshButton" class="button button-light" type="button">Muat ulang</button></div><div class="table-wrap"><table><thead><tr><th>Bagian</th><th>Judul</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="contentRows"><tr><td colspan="4">Memuat data...</td></tr></tbody></table></div></div>
+</section>
+</main></body></html>

@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="id">
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal informasi dan kebersamaan mahasiswa Sistem Informasi RI 2025.">
+
+  <title>RI 2025 | Sistem Informasi</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="Screenshot 2026-12-08 004529.png">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="public.js" defer></script>
+</head>
+
+<body>
+
+
+<header class="site-header">
+  <nav class="container navbar">
+
+    <a href="#profil" class="brand">
+      <img src="Screenshot 2026-12-08 004529.png" alt="Logo RI 2025">
+      LifeofRI
+    </a>
+
+    <button type="button" class="menu-toggle" id="menuToggle"
+      aria-label="Buka menu" aria-expanded="false">
+      ☰
+    </button>
+
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <div class="nav-links" id="navLinks">
+
+<div class="sidebar-brand">
+    <img src="Screenshot 2026-12-08 004529.png" alt="Logo RI 2025">
+
+    <div class="sidebar-brand-text">
+        <strong>LifeofRI</strong>
+        <span>INFORMATION SYSTEM 2025</span>
+    </div>
+</div>
+
+
+      <button type="button" class="menu-close" id="menuClose"
+        aria-label="Tutup menu">
+        ×
+      </button>
+
+      <a href="#profil">Profil</a>
+      <a href="#struktur">Struktur</a>
+      <a href="#informasi">Informasi</a>
+      <a href="#jadwal">Jadwal</a>
+      <a href="#anggota">Anggota</a>
+      <a href="#galeri">Galeri</a>
+
+      <a href="admin.html" class="admin-login-link">
+        <span>Login</span>
+      </a>
+
+    </div>
+
+  </nav>
+</header>
+
+
+<main>
+
+  <!-- PROFIL UTAMA -->
+  <section class="hero" id="profil">
+    <div class="container">
+
+      <div class="hero-grid">
+
+        <!-- IDENTITAS KELAS -->
+        <div>
+          <p class="eyebrow">WELCOME TO OFFICIAL CLASS WEBSITE</p>
+
+          <h1>
+            RI Chapter<br>
+            <span>Satu Kelas, Beragam Cerita.</span>
+          </h1>
+
+          <p class="lead">
+            Selamat datang di rumah digital RI 2025!
+
+            Tempat kita berbagi informasi, saling terhubung,
+            dan menyimpan berbagai cerita selama perjalanan
+            sebagai mahasiswa Sistem Informasi angkatan 2025.
+
+            Karena setiap momen, proses, dan kebersamaan
+            punya cerita tersendiri.
+          </p>
+
+          <a class="button" href="#struktur">
+            Jelajahi Kelas Kami
+          </a>
+        </div>
+
+        <!-- STATISTIK KELAS -->
+       
+<div class="hero-art campus-hero">
+
+  <div class="campus-photo">
+    <div class="campus-overlay"></div>
+    <span class="campus-label">OUR CAMPUS · UNINDRA</span>
+  </div>
+
+  <div class="campus-stats">
+
+    <div class="hero-stat">
+      <span>TAHUN ANGKATAN</span>
+      <strong>2025</strong>
+    </div>
+
+    <div class="hero-stat">
+      <span>ANGGOTA</span>
+      <strong>31</strong>
+    </div>
+
+    <div class="hero-stat">
+      <span>PROGRAM STUDI</span>
+      <strong> Sistem Informasi</strong>
+    </div>
+
+    <div class="hero-stat">
+  <span>DOSEN PEMBIMBING AKADEMIK</span>
+  <strong>Ahmad Taufik, M.Kom.</strong>
+</div>
+
+  </div>
+
+  <small>Universitas Indraprasta PGRI · Kampus B</small>
+
+</div>
+
+
+      </div>
+
+      <!-- TENTANG RI COLLECTIVE -->
+      <div class="profile-detail">
+
+        <div class="heading">
+          <p class="eyebrow">GET TO KNOW US</p>
+
+          <h2>Tentang <span>Kami</span></h2>
+
+          <p class="lead">
+            Bukan sekadar satu kelas, tetapi satu perjalanan.
+          </p>
+        </div>
+
+        <div class="about-content">
+
+          <!-- DESKRIPSI -->
+          <div id="profileContent" class="content-panel about-description">
+            <p>
+              Kami merupakan mahasiswa Program Studi Sistem Informasi angkatan 2025, Universitas Indraprasta PGRI.
+Bersama-sama, kami belajar mengenal teknologi, memahami proses bisnis, mengembangkan ide, dan mencari solusi melalui pemanfaatan sistem informasi.
+Lebih dari sekadar perkuliahan, ada pengalaman, kolaborasi, pertemanan, dan cerita yang tumbuh di setiap prosesnya.
+            </p>
+          </div>
+
+          <!-- NILAI DAN IDENTITAS -->
+          <div class="about-values">
+
+            <div class="value-card">
+              <div class="value-icon">⌘</div>
+              <h3>Technology & Inovation</h3>
+              <p>
+                Mengenal teknologi dan memanfaatkannya
+                untuk menciptakan berbagai solusi.
+              </p>
+            </div>
+
+            <div class="value-card">
+              <div class="value-icon">✦</div>
+              <h3>Knowledge & Growth</h3>
+              <p>
+                Terus belajar, bertukar wawasan,
+                dan berkembang bersama.
+              </p>
+            </div>
+
+            <div class="value-card">
+              <div class="value-icon">♧</div>
+              <h3>Connection & Togetherness</h3>
+              <p>
+                Membangun hubungan, kolaborasi,
+                dan kenangan selama perjalanan perkuliahan.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STRUKTUR KELAS -->
+  
+<section class="section" id="struktur">
+  <div class="container">
+    <div class="heading">
+      <span class="eyebrow">CLASS ORGANIZATION</span>
+      <h2>Struktur <span>Kelas</span></h2>
+      
+    </div>
+
+    <div id="structureList" class="structure-layout">
+
+      <div class="structure-main">
+        <div class="structure-card main-leader">
+          <span class="structure-role">KETUA KELAS</span>
+          <h3>M. Fathan Arbiansyah</h3>
+          
+        </div>
+
+        <div class="structure-support">
+          <div class="structure-card">
+            <span class="structure-role">SEKRETARIS</span>
+            <h3>Hanafi Luthfi A</h3>
+          </div>
+
+          <div class="structure-card">
+            <span class="structure-role">BENDAHARA 1</span>
+            <h3>Risma Rizkiya</h3>
+          </div>
+
+          <div class="structure-card">
+            <span class="structure-role">BENDAHARA 2</span>
+            <h3>Ghessa Nurul A</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="pj-heading">
+        
+        <h3>Penanggung Jawab Mata Kuliah</h3>
+      </div>
+
+      <div class="pj-grid">
+        <div class="pj-card"><span>Arsitektur & Organisasi Komputer</span><h3>Marten Marsada</h3></div>
+        <div class="pj-card"><span>Tata Kelola Teknologi Informasi</span><h3>Kelian Romilano</h3></div>
+        <div class="pj-card"><span>Pemrograman Web Dasar</span><h3>M Dzaki Radhiyya</h3></div>
+        <div class="pj-card"><span>Pengantar Teknologi Informasi</span><h3>Muhammad Uraidhy</h3></div>
+        <div class="pj-card"><span>Matriks & Transformassi Linear</span><h3>Kevin Parama</h3></div>
+        <div class="pj-card"><span>Sistem Operasi</span><h3>Zaldi Bagir Maulana</h3></div>
+        <div class="pj-card"><span>Struktur Data</span><h3>Fuad Akbar </h3></div>
+        <div class="pj-card"><span>Praktikum Struktur Data</span><h3>Aditya</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- INFORMASI -->
+ 
+<section class="section" id="informasi">
+  <div class="container">
+    <div class="heading">
+      <p class="eyebrow">CLASS UPDATE</p>
+      <h2>Informasi <span>Perkuliahan</span></h2>
+      <p class="lead">Semua kabar dan informasi kelas, ada di sini.</p>
+    </div>
+
+    <div class="announcement-toolbar">
+      <div class="announcement-tabs">
+        <button class="announcement-tab active" data-category="Semua">Semua</button>
+        <button class="announcement-tab" data-category="Akademik">Akademik</button>
+        <button class="announcement-tab" data-category="Tugas">Tugas</button>
+        <button class="announcement-tab" data-category="Ujian">Ujian</button>
+        <button class="announcement-tab" data-category="Lainnya">Lainnya</button>
+      </div>
+    </div>
+
+    <div id="announcementList" class="announcement-grid">
+      <p class="muted">Belum ada informasi yang dipublikasikan.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- JADWAL -->
+  <section class="section soft" id="jadwal">
+    <div class="container">
+
+      <div class="heading">
+        <p class="eyebrow">WEEKLY PLAN</p>
+        <h2>Jadwal <span>Kuliah</span></h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hari</th>
+              <th>Waktu</th>
+              <th>Mata Kuliah</th>
+              <th>Dosen</th>
+              <th>Ruang</th>
+            </tr>
+          </thead>
+
+          <tbody id="scheduleRows">
+            <tr>
+              <td colspan="5">Jadwal akan ditampilkan di sini.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ANGGOTA -->
+  <section class="section" id="anggota">
+    <div class="member-search">
+  <input
+    type="search"
+    id="memberSearch"
+    placeholder="Cari nama anggota..."
+  >
+</div>
+
+<div id="memberList" class="card-grid">
+  <p class="muted">Daftar anggota akan ditampilkan di sini.</p>
+</div>
+  </section>
+
+  <!-- GALERI -->
+  <section class="section soft" id="galeri">
+    <div class="container">
+
+      <div class="heading">
+        <p class="eyebrow">OUR MOMENTS</p>
+        <h2>Galeri <span>Kelas</span></h2>
+      </div>
+
+      <div id="galleryList" class="card-grid">
+        <p class="muted">Dokumentasi kelas akan ditampilkan di sini.</p>
+      </div>
+      <!-- LIGHTBOX GALERI -->
+<div id="galleryLightbox" class="gallery-lightbox" hidden>
+  <button class="lightbox-close" type="button">&times;</button>
+
+  <button class="lightbox-prev" type="button">❮</button>
+
+  <img id="lightboxImage" src="" alt="Foto galeri">
+
+  <button class="lightbox-next" type="button">❯</button>
+</div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+
+    <!-- LOGO KIRI -->
+    <a class="brand" href="#profil">
+      RI <span>2025.</span>
+    </a>
+
+    <!-- TAGLINE DAN INSTAGRAM TENGAH -->
+    <div class="footer-center">
+      <p>belajar, bertumbuh, dan berproses bersama.</p>
+
+      <a
+        class="footer-instagram"
+        href="https://www.instagram.com/lifeofricollection.jpg/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i class="fa-brands fa-instagram"></i>
+        lifeofricollection.jpg
+      </a>
+    </div>
+
+    <!-- COPYRIGHT KANAN -->
+    <div class="footer-copyright">
+      <span>© <span id="year"></span> By fthnarbiansh</span>
+      <small>All rights reserved.</small>
+    </div>
+
+  </div>
+</footer>
+<!-- POP UP DETAIL INFORMASI -->
+<div class="announcement-modal" id="announcementModal">
+  <div class="announcement-modal-content">
+    <button class="modal-close" id="modalClose" aria-label="Tutup">
+      &times;
+    </button>
+
+    <div id="announcementDetail"></div>
+  </div>
+</div>
+<div id="photoViewer" class="photo-viewer"
+     onclick="this.classList.remove('active')">
+  <button type="button" aria-label="Tutup">&times;</button>
+  <img id="photoViewerImage" src="" alt="Kalender Akademik">
+</div>
+</body>
+</html>
